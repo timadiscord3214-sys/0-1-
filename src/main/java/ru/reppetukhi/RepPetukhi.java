@@ -30,7 +30,7 @@ public class RepPetukhi implements ModInitializer {
     public static final Block STREET_WORKBENCH = Registry.register(
             Registries.BLOCK, id("street_workbench"),
             new Block(AbstractBlock.Settings.copy(Blocks.CRAFTING_TABLE)
-                    .mapColor(MapColor.DARK_GRAY).strength(2.0f))
+                    .mapColor(MapColor.GRAY).strength(2.0f))
     );
 
     public static final Item STREET_WORKBENCH_ITEM = Registry.register(
@@ -60,14 +60,14 @@ public class RepPetukhi implements ModInitializer {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
             dispatcher.register(CommandManager.literal("rep")
                 .then(CommandManager.literal("balance").executes(ctx -> {
-                    ServerPlayerEntity player = ctx.getSource().getPlayerOrException();
+                    ServerPlayerEntity player = ctx.getSource().getPlayer();
                     RepPlayerData data = RepPlayerData.get(ctx.getSource().getServer());
                     int balance = data.getMoney(player.getUuid());
                     ctx.getSource().sendFeedback(() -> Text.literal("Баланс: $" + balance), false);
                     return Command.SINGLE_SUCCESS;
                 }))
                 .then(CommandManager.literal("profile").executes(ctx -> {
-                    ServerPlayerEntity player = ctx.getSource().getPlayerOrException();
+                    ServerPlayerEntity player = ctx.getSource().getPlayer();
                     RepPlayerData data = RepPlayerData.get(ctx.getSource().getServer());
                     ctx.getSource().sendFeedback(() -> Text.literal(
                             "Уровень: " + data.getLevel(player.getUuid()) +
@@ -76,7 +76,7 @@ public class RepPetukhi implements ModInitializer {
                     return Command.SINGLE_SUCCESS;
                 }))
                 .then(CommandManager.literal("work").executes(ctx -> {
-                    ServerPlayerEntity player = ctx.getSource().getPlayerOrException();
+                    ServerPlayerEntity player = ctx.getSource().getPlayer();
                     RepPlayerData data = RepPlayerData.get(ctx.getSource().getServer());
                     data.addMoney(player.getUuid(), 10);
                     data.markDirty();
